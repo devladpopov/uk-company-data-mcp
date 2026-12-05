@@ -52,6 +52,17 @@ Get a key:
 curl -X POST https://data.globalmindsetmarketing.co.uk/v1/keys/free -H "Content-Type: application/json" -d '{"email":"you@example.com"}'
 ```
 
+## Free data, guides and tools on the web
+
+The same data powers a free website: [UK Company Data](https://data.globalmindsetmarketing.co.uk/).
+
+- [Company search](https://data.globalmindsetmarketing.co.uk/accounts): register details and the latest balance sheet for any UK company
+- [Industry statistics by SIC code](https://data.globalmindsetmarketing.co.uk/industries), for example [construction](https://data.globalmindsetmarketing.co.uk/industries/construction)
+- [Data studies](https://data.globalmindsetmarketing.co.uk/data): [how many companies there are in the UK](https://data.globalmindsetmarketing.co.uk/data/how-many-companies-are-there-in-the-uk), [average company age](https://data.globalmindsetmarketing.co.uk/data/average-age-of-a-uk-company), [when companies file accounts](https://data.globalmindsetmarketing.co.uk/data/when-uk-companies-file-accounts)
+- [Guides](https://data.globalmindsetmarketing.co.uk/guides): [how to read company accounts](https://data.globalmindsetmarketing.co.uk/guides/how-to-read-company-accounts), [how to check a UK company](https://data.globalmindsetmarketing.co.uk/guides/how-to-check-a-uk-company)
+- [Glossary](https://data.globalmindsetmarketing.co.uk/glossary) of balance sheet and Companies House terms
+- [Free tools](https://data.globalmindsetmarketing.co.uk/tools): [company check](https://data.globalmindsetmarketing.co.uk/tools/company-check), [company size checker](https://data.globalmindsetmarketing.co.uk/tools/company-size-checker)
+
 ## Plans
 
 Free: 50 requests a month, 5 watched companies. API Pro: GBP 39 a month, 5,000 requests a month and 50 watched companies. Details: https://data.globalmindsetmarketing.co.uk/pricing
