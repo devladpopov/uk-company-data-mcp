@@ -67,6 +67,30 @@ The same data powers a free website: [UK Company Data](https://data.globalmindse
 
 Free: 50 requests a month, 5 watched companies. API Pro: GBP 39 a month, 5,000 requests a month and 50 watched companies. Details: https://data.globalmindsetmarketing.co.uk/pricing
 
+## Case study: how it is built
+
+A one-person build by [Vladislav Popov](https://data.globalmindsetmarketing.co.uk/about/author) at Global Mindset Marketing Ltd, from raw Companies House bulk files to a remote MCP server, REST API and public website.
+
+**Problem.** UK company accounts are public, but the useful numbers sit inside millions of iXBRL files with inconsistent tags across years and accounting standards. Agents and analysts need clean, comparable fields (net assets, cash, creditors, employees) and history, not documents.
+
+**Data pipeline.**
+- Companies House register (5.6 million companies) plus monthly and historic accounts archives since 2008: about 37 million parsed filings.
+- Custom iXBRL parser in TypeScript that resolves `contextRef` periods and maps both FRS 102 and old UK GAAP tags (for example `ShareholderFunds`, `CashBankInHand`, `CreditorsDueWithinOneYear`). Fixing period resolution raised the balance sheet identity check (net assets equal equity) from 66.6% to 99.4% of filings.
+- Monthly loader reads ZIP64 archive members directly, without unpacking to disk, with timeouts and resumable downloads.
+
+**Serving.**
+- Bun and SQLite on a single server: register, financial history and API keys; company search returns in well under a second.
+- One codebase serves the MCP endpoint (Streamable HTTP, 11 tools including watchlist alerts), a REST mirror with an OpenAPI spec, and the website.
+- Free keys with quotas, a paid API plan through Stripe, and usage metering.
+
+**Website and SEO.** Server-rendered pages: industry benchmarks by SIC code, data studies, guides, glossary and free tools, each with structured data (Dataset, FAQPage, BreadcrumbList), sitemap, `llms.txt` and IndexNow. A core set of pages is indexable; thin pages are kept for users but marked `noindex,follow`.
+
+**Quality.** About 400 automated tests (parser fixtures, figures, search ranking, watchlist, content and SEO rules) run before every deploy; deploys keep a dated backup of the previous build.
+
+**Distribution.** Listed in the official MCP Registry; aggregate statistics are published as an open dataset on Hugging Face ([devladpopov/uk-company-statistics](https://huggingface.co/datasets/devladpopov/uk-company-statistics)) under CC BY 4.0.
+
+**Stack.** TypeScript, Bun, SQLite, MCP SDK, Stripe, nginx, systemd, Hetzner.
+
 ## Data and licence
 
 Source: Companies House Free Company Data Product and accounts bulk data, used under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Figures are as filed, not estimated or adjusted. Not a credit rating. Methodology: https://data.globalmindsetmarketing.co.uk/about/methodology
